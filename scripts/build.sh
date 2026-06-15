@@ -11,6 +11,11 @@ export BIBINPUTS="/doc:"
 
 mkdir -p build
 
+# Диаграмма архитектуры комплекса: PDF генерируется из dot-исходника
+# (graphviz входит в образ сборки). В git хранится только figures/arch.dot,
+# а figures/arch.pdf пересобирается здесь и игнорируется .gitignore.
+dot -Tpdf figures/arch.dot -o figures/arch.pdf
+
 XELATEX="xelatex -interaction=nonstopmode -halt-on-error -file-line-error -shell-escape -output-directory=build"
 
 $XELATEX report.tex          # 1-й прогон: .aux, .bcf

@@ -1,0 +1,56 @@
+// Архитектура программного комплекса (репозиторий farfield-ru/modeuler-ng).
+// Только основные компоненты: интерфейс пользователя, интерфейс Python,
+// промежуточные слои и ядро.
+//
+// Генерация PDF (graphviz есть и локально, и в образе сборки):
+//   dot -Tpdf figures/arch.dot -o figures/arch.pdf
+// Сгенерированный figures/arch.pdf хранится в репозитории и подключается
+// через \includegraphics; при изменении схемы перегенерировать этой командой.
+
+digraph arch {
+  rankdir=TB;
+  bgcolor="white";
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans",
+         fontsize=11, margin="0.14,0.08", color="#5b5b5b", penwidth=1.0];
+  edge  [color="#5b5b5b", arrowsize=0.8, penwidth=1.0];
+  graph [fontname="Liberation Sans", fontsize=11];
+
+  // --- Интерфейсы пользователя ---
+  ui [label="Графический интерфейс\n(Avalonia, .NET 10)", fillcolor="#dbe9fb"];
+  py [label="Python-интерфейс\n(pybind11)",              fillcolor="#dbe9fb"];
+
+  // --- Промежуточные слои ---
+  interop [label="Интероп .NET (P/Invoke)", fillcolor="#ededed"];
+  abi     [label="Стабильный C-ABI\n(mdlr.h, C99)", fillcolor="#ededed"];
+  bind    [label="Привязки pybind11", fillcolor="#ededed"];
+
+  // --- Ядро ---
+  subgraph cluster_core {
+    label="Ядро (C++20, libmodeuler_ng)";
+    labeljust="l";
+    fontsize=11;
+    style="rounded";
+    color="#9a9a9a";
+    app    [label="Композиционный корень\n(Application)", fillcolor="#d7f0d7"];
+    doc    [label="Документ: сцена,\nдерево узлов, undo/redo", fillcolor="#d7f0d7"];
+    kin    [label="Кинематика (FK/IK)", fillcolor="#d7f0d7"];
+    sim    [label="Симуляция\n(контроллер, программы)", fillcolor="#d7f0d7"];
+    render [label="Рендеринг (DocumentSync)", fillcolor="#d7f0d7"];
+  }
+
+  // --- Внешний бэкенд отрисовки ---
+  vsg [label="VulkanSceneGraph / Vulkan", fillcolor="#f6e7c9"];
+
+  // Потоки управления и данных
+  ui -> interop -> abi -> app;
+  py -> bind -> app;
+  app -> doc;
+  app -> sim;
+  app -> render;
+  doc -> kin;
+  sim -> kin;
+  render -> doc;
+  render -> vsg;
+
+  { rank=same; ui; py; }
+}
