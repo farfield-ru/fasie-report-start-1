@@ -95,21 +95,3 @@
   pdfauthor={farfield},
 }
 
-% --- Заглушка под скриншот -------------------------------------------------
-% Использование:
-%   \screenshot{<доля \textwidth>}{<подпись рисунка>}{<что заснять>}{<метка>}
-% Рисует обрамлённую область с пояснением; нумеруется как обычный рисунок и
-% попадает в список иллюстраций. Когда изображение готово, заглушку заменяют
-% на \includegraphics из каталога figures/.
-\newcommand{\screenshot}[4]{%
-  \begin{figure}[ht]\centering
-    \setlength{\fboxsep}{0pt}%
-    \fbox{\begin{minipage}[c][0.40\textwidth][c]{#1\textwidth}%
-      \centering
-      \itshape\small[\,ЗАГЛУШКА ДЛЯ СКРИНШОТА\,]\par\medskip
-      \normalfont\small #3\par\medskip
-      \footnotesize\ttfamily figures/#4.png
-    \end{minipage}}%
-    \caption{#2}\label{fig:#4}
-  \end{figure}%
-}
