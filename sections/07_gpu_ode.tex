@@ -179,7 +179,7 @@ void integrate(Stream& s, BodyView bodies, const IntegratorParams& params) {
             float vx = bodies.vel_x[i] + gx * sub_dt;   // аналогично vy, vz
             bodies.vel_x[i] = vx;
             bodies.pos_x[i] += vx * sub_dt;
-            // Кватернион: q += 0.5 * sub_dt * (0, omega) ⊗ q ...
+            // Кватернион: q += 0.5 * sub_dt * (0, omega) (x) q ...
             // ... затем перенормировка для компенсации дрейфа:
             const float inv_n = sycl::rsqrt(qw*qw + qx*qx + qy*qy + qz*qz);
             bodies.rot_w[i] = qw * inv_n;               // аналогично x, y, z
