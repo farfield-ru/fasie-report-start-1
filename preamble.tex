@@ -95,3 +95,17 @@
   pdfauthor={farfield},
 }
 
+% --- Непрерывная вёрстка глав при использовании \include ---------------------
+% \nobreakingbeforechapters снимает разрыв страницы только на уровне \chapter,
+% но команда \include ядра LaTeX дополнительно вставляет \clearpage до и после
+% каждого включаемого файла, из-за чего главы снова начинаются с новой страницы.
+% Заменяем эти \clearpage на \par: пофайловый механизм \include (отдельные .aux,
+% поддержка \includeonly) сохраняется, а вёрстка глав становится непрерывной ---
+% как при \input. Три вызова соответствуют трём \clearpage в \@include текущего
+% ядра LaTeX; при неуспехе патча сборка не прерывается (останется лишь разрыв).
+\makeatletter
+\patchcmd{\@include}{\clearpage}{\par}{}{}
+\patchcmd{\@include}{\clearpage}{\par}{}{}
+\patchcmd{\@include}{\clearpage}{\par}{}{}
+\makeatother
+

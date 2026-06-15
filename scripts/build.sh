@@ -9,7 +9,9 @@ export TEXINPUTS="/doc/latex-g7-32/G7-32/tex:/doc:"
 export BSTINPUTS="/doc/latex-g7-32/GOST/bibtex/bst/gost:/doc:"
 export BIBINPUTS="/doc:"
 
-mkdir -p build
+# Каталог сборки и подкаталог для пофайловых .aux команды \include
+# (xelatex с -output-directory не создаёт вложенные каталоги сам).
+mkdir -p build build/sections
 
 # Диаграмма архитектуры комплекса: PDF генерируется из dot-исходника
 # (graphviz входит в образ сборки). В git хранится только figures/arch.dot,
