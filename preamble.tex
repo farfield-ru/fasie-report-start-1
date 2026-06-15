@@ -57,32 +57,44 @@
   captionpos=b,
   columns=fullflexible,
   keepspaces=true,
+  floatplacement=t, % листинги по умолчанию --- плавающие объекты
+  float=true,       % строго вверху страницы (placement из floatplacement)
 }
 % Подпись листингов на русском
 \renewcommand{\lstlistingname}{Листинг}
+% float=true задаёт размещение по умолчанию, но не привязывает внутренний
+% \lst@beginfloat (это делает только поформатный float=<placement>). Привязываем
+% его к обычному \@float, чтобы каждый листинг становился плавающим объектом.
+\makeatletter
+\let\lst@beginfloat\@float
+\let\lst@endfloat\end@float
+\makeatother
 
 % --- Псевдокод ---------------------------------------------------------------
-% Алгоритмы оформляются псевдокодом в обрамлённом блоке; нумерация общая с
-% листингами. Использование:
+% Алгоритмы оформляются псевдокодом в обрамлённом блоке. Блок — плавающий объект
+% того же класса (lstlisting), что и листинги кода: общая нумерация в порядке
+% следования по тексту и размещение строго вверху страницы (float=t). Использование:
 %   \begin{pseudocode}{<подпись>}{<метка>}
 %     строки псевдокода, отступ уровня n --- \pind{n}, перенос строки --- \\
 %   \end{pseudocode}
 \newcommand{\pind}[1]{\hspace*{#1\dimexpr1.6em\relax}}
 \newsavebox{\pseudobox}
+\makeatletter
 \newenvironment{pseudocode}[2]{%
-  \par\medskip\noindent
-  \begin{minipage}{\linewidth}%
   \def\pseudocaption{#1}\def\pseudolabel{#2}%
+  \@float{lstlisting}[t]%
+  \centering
   \setlength{\fboxsep}{8pt}%
   \begin{lrbox}{\pseudobox}%
   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
   \small\setlength{\parindent}{0pt}\raggedright
 }{%
   \end{minipage}\end{lrbox}%
-  \noindent\fbox{\usebox{\pseudobox}}\par\smallskip
+  \fbox{\usebox{\pseudobox}}\par\smallskip
   \captionof{lstlisting}{\pseudocaption}\label{\pseudolabel}%
-  \end{minipage}\par\medskip
+  \end@float
 }
+\makeatother
 
 % Гиперссылки (подключать последними)
 \usepackage{hyperref}

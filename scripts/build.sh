@@ -24,5 +24,7 @@ $XELATEX report.tex          # 1-й прогон: .aux, .bcf
 bibtex build/report          # библиография (стиль ugost2008)
 $XELATEX report.tex          # 2-й прогон: подстановка ссылок и списка источников
 $XELATEX report.tex          # 3-й прогон: стабилизация перекрёстных ссылок и оглавления
+$XELATEX report.tex          # 4-й и 5-й прогоны: сходимость размещения плавающих
+$XELATEX report.tex          # листингов (float=t) и их страничных ссылок
 
 ls -l build/report.pdf
